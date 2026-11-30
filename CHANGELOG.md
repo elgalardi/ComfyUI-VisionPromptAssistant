@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Direction Controls: new Shots control (last input): Auto, Continuous Take
+  (one unbroken shot, no cuts) or Cuts (several shots with continuity across
+  every cut). It overrides the single take implied by some looks. H3 Open
+  Director states it firmly; the Transfer & Edit Director reads the same
+  Coverage line as before.
 - New H3 LLM from CLIP (Local): turns the CLIP of any Load CLIP node into an
   LLM for the H3 directors, so a model already loaded is used as is. Needs a
   complete model that writes text (Qwen3.5, Qwen3-VL); H3's own text encoder

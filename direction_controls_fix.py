@@ -233,6 +233,8 @@ class H3CompactDirectionControlsFix(io.ComfyNode):
                 io.Combo.Input("era", display_name="Era",
                     options=["none", "Random", *[e for e in ERA_CHOICES if e != "Auto"]], default="none",
                     tooltip="The period the story's world lives in (historic eras or decades): mainstream fashion of that time as people really wore it, sets, vehicles, technology and objects. No futurism or costume caricature. Auto adds no era rule: the period follows the request, the references and the genre. Independent from the Visual look (a 1990s camera look does not dress anyone in the 90s)."),
+                io.Combo.Input("shots", display_name="Shots", options=["Auto", "Continuous Take", "Cuts"], default="Auto",
+                    tooltip="Auto: the director decides. Continuous Take: the whole clip is one unbroken shot, no cuts. Cuts: the clip is edited into several shots, keeping continuity across every cut (same people, clothes, posture, positions and light)."),
             ],
             outputs=[io.String.Output("direction_context")],
         )
@@ -240,7 +242,7 @@ class H3CompactDirectionControlsFix(io.ComfyNode):
     @classmethod
     def execute(cls, genre_1="none", situation="none", motion_style_1="none", look_1="none", dialogue="none", dialogue_density="Auto",
                 wardrobe="Auto", hair_makeup="Auto", environment="Auto", body_proportions="Auto", era="none",
-                video_task="Swap", outfit_1="none"):  # video_task moved to H3 Transfer & Edit Director
+                video_task="Swap", outfit_1="none", shots="Auto"):  # video_task moved to H3 Transfer & Edit Director
         def active(values):
             return list(dict.fromkeys(
                 str(value).strip() for value in values
@@ -263,7 +265,12 @@ class H3CompactDirectionControlsFix(io.ComfyNode):
             lines.append("Situation: " + scenario)
         if not _inactive(era) and str(era).strip().lower() != "random":
             lines.append("Era: " + str(era).strip())
-        if any(look in SINGLE_CAMERA_LOOKS for look in looks) or any(g in SINGLE_CAMERA_GENRES for g in genres) or any(
+        shots = str(shots or "Auto").strip()
+        if shots == "Continuous Take":  # the user's choice wins over what the look implies
+            lines.append("Coverage: Single take (chosen in Shots)")
+        elif shots == "Cuts":
+            lines.append("Coverage: Cuts (chosen in Shots)")
+        elif any(look in SINGLE_CAMERA_LOOKS for look in looks) or any(g in SINGLE_CAMERA_GENRES for g in genres) or any(
                 motion in SINGLE_CAMERA_MOTIONS for motion in motions):
             lines.append("Coverage: Single take (the selected look or camera is a single fixed camera)")
         if not _inactive(dialogue_density) and str(dialogue).strip().lower() != "no dialogue":

@@ -93,7 +93,13 @@ def _sentence(label, value, chosen):
             return ""  # no amount of dialogue when there is none
         return DENSITY.get(value.lower(), "")
     if label == "Coverage" and value.lower().startswith("single take"):
-        return "One continuous shot from start to end, with no cuts."
+        return ("ONE CONTINUOUS TAKE: the whole clip is a single unbroken shot from the first frame to the last, "
+                "with no cuts, no [Shot 2] and no jump in time. The camera may move; the shot never changes.")
+    if label == "Coverage" and value.lower().startswith("cuts"):
+        return ("CUTS: edit the clip into several shots joined by cuts, each showing a new angle or moment (wide, "
+                "medium, close-up, reaction). Keep continuity across every cut: the same people in the same "
+                "clothes, posture, positions and light; each shot picks up exactly where the action left off, "
+                "and nobody jumps back to an earlier state.")
     if label == "Adults only":
         return "Every character is an adult (18+)."
     if label == "Palette":
