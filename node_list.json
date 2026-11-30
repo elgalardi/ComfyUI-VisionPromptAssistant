@@ -12,5 +12,6 @@
   "H3QwenLocalModel": "H3 Qwen Local Model",
   "H3LLMFromCLIP": "H3 LLM from CLIP (Local)",
   "LLMVisionPromptAssistant": "Vision Prompt Assistant — LLM",
-  "H3OpenDirector": "H3 Open Director"
+  "H3OpenDirector": "H3 Open Director",
+  "H3OpenDirectorSingle": "H3 Open Director (Single Scene)"
 }

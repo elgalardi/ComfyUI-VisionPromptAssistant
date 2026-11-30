@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New H3 Open Director (Single Scene): the same director without the scene
+  count; it always writes one plain-text prompt.
 - Direction Controls: new Shots control (last input): Auto, Continuous Take
   (one unbroken shot, no cuts) or Cuts (several shots with continuity across
   every cut). It overrides the single take implied by some looks. H3 Open

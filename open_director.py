@@ -374,3 +374,23 @@ class H3OpenDirector(io.ComfyNode):
                                    + " (Set on_failure to 'Use request' to continue with the request as the prompt.)")
             notes.insert(0, f"request passed through as the prompt ({reason})")
             return cls._out(fallback, " · ".join(notes), f"{spent['calls']} call(s)", count, debug, raw)
+
+
+class H3OpenDirectorSingle(H3OpenDirector):
+    """H3 Open Director for exactly one scene: no scene-count input, the prompt is always one plain-text scene."""
+
+    @classmethod
+    def define_schema(cls):
+        schema = super().define_schema()
+        schema.node_id = "H3OpenDirectorSingle"
+        schema.display_name = "H3 Open Director (Single Scene)"
+        schema.search_aliases = ["h3 open director single", "h3 single scene director"]
+        schema.description = ("H3 Open Director for one scene only: your system prompt decides everything and the "
+                              "result is always a single prompt. Up to 9 reference pictures.")
+        schema.inputs = [item for item in schema.inputs if getattr(item, "id", None) != "continuous_scene_count"]
+        return schema
+
+    @classmethod
+    def execute(cls, **kwargs):
+        kwargs["continuous_scene_count"] = 1
+        return super().execute(**kwargs)
