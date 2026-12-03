@@ -39,7 +39,10 @@ for (const [oldType, newType] of [["H3CompactMultimodalEditDirectorFix", "H3Comp
 }
 const controls = {type: "H3CompactDirectionControls", widgets_values: ["Comedy", "none", "Fast Motion", "none", "Film", "none", "Spanish", "Create New", "Keep Reference", "Auto"]};
 migratePromotedNode(controls);
-assert.deepEqual(controls.widgets_values, ["Comedy", "none", "Fast Motion", "Film", "Spanish", "Auto", "none", "Create New", "Auto", "Keep Reference", "Auto", "none", "Swap"]);
+assert.deepEqual(controls.widgets_values, ["Comedy", "none", "Fast Motion", "Film", "Spanish", "none", "none", "Create New", "none", "Keep Reference", "none", "none", "none"]);
+const current = {type: "H3CompactDirectionControls", widgets_values: ["none", "none", "none", "none", "Spanish", "Auto", "none", "Keep Reference", "Auto", "Create New", "Auto", "none", "Auto"]};
+migratePromotedNode(current);
+assert.deepEqual(current.widgets_values, ["none", "none", "none", "none", "Spanish", "none", "none", "Keep Reference", "none", "Create New", "none", "none", "none"]);
 const once = structuredClone(controls);
 migratePromotedNode(controls);
 assert.deepEqual(controls, once);

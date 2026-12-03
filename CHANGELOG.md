@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Direction Controls: every control's off value is now "none" (Dialogue
+  Density, Wardrobe, Hair & Makeup, Environment, Body Proportions and Shots
+  said "Auto"); "none" sends nothing for that control. Saved workflows turn
+  "Auto" into "none" on load, and very old 10-value control nodes no longer
+  put "Swap" into Shots.
 - New H3 Open Director (Single Scene): the same director without the scene
   count; it always writes one plain-text prompt.
 - Direction Controls: new Shots control (last input): Auto, Continuous Take

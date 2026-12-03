@@ -182,7 +182,7 @@ SITUATIONS = [
     'Bachelor Party Show',
 ]
 ADULT_SITUATIONS = frozenset({'Dating App Hookup', 'One-Night Stand', 'Booty Call', 'Hotel Affair', 'Sugar Date', 'Escort Booking', 'Seductive Neighbor', 'Delivery Seduction', 'Strip Tease', 'Lap Dance', 'Private Dance', 'Webcam Show', 'Content Creator Shoot', 'Boudoir Photo Shoot', 'Casting Couch', 'Pole Dance Class', 'Strip Poker', 'Truth or Dare', 'Roleplay Night', 'Body Painting', 'Sex Toy Unboxing', 'Shower Together', 'Hot Tub / Sauna', 'Skinny Dipping', 'Car / Back Seat', 'Elevator Quickie', 'Mile High Club', 'Fitting Room', 'Sex Shop Visit', 'Morning Sex', 'Honeymoon', 'Makeup Sex', 'Movie Night on the Couch', 'Massage with Happy Ending', 'Sunbathing / Tan Lines', 'BDSM Dungeon Session', 'Domination / Submission', 'Bondage', 'Cuckold Night', 'Swingers Party', 'Exhibitionist Couple', 'Threesome Invitation', 'Orgy / Sex Party', 'Bachelor Party Show'})
-DENSITY_CHOICES = ["Auto", "Sparse", "Balanced", "Dense"]
+DENSITY_CHOICES = ["none", "Sparse", "Balanced", "Dense"]
 STORY_PACE_CHOICES = ["Auto", "Slow", "Normal", "Fast", "Very Fast"]
 
 
@@ -214,35 +214,35 @@ class H3CompactDirectionControlsFix(io.ComfyNode):
                 io.Combo.Input("dialogue", options=choices(DIALOGUE_OPTIONS), default="none",
                     tooltip="none leaves dialogue unchanged; No dialogue explicitly requests silence from speakers."),
                 io.Combo.Input("dialogue_density", display_name="Dialogue Density",
-                    options=DENSITY_CHOICES, default="Auto",
-                    tooltip="Sparse = a few short lines. Balanced = each lead speaks once or twice. Dense = a continuous exchange. Auto lets the director decide. Ignored when dialogue is No dialogue."),
+                    options=DENSITY_CHOICES, default="none",
+                    tooltip="Sparse = a few short lines. Balanced = each lead speaks once or twice. Dense = a continuous exchange. none sends no instruction. Ignored when dialogue is No dialogue."),
                 io.Combo.Input("outfit_1", display_name="Outfit Style", options=["none", "Random", *OUTFIT_STYLES], default="none",
-                    tooltip="Clothing style. With Wardrobe Auto or Create New the director designs outfits in this style. With Keep Reference the reference clothes are kept (same pieces, colours, fabrics) and restyled to this cut, e.g. the same jeans become low-rise; full uniforms or costumes are made in the reference colours. With Guide Garments + Reference Style it restyles the guide's garments. Keep Guide is not changed. none: no style. Random: one is drawn each run. Your own words about clothes win."),
+                    tooltip="Clothing style. With Wardrobe none or Create New the director designs outfits in this style. With Keep Reference the reference clothes are kept (same pieces, colours, fabrics) and restyled to this cut, e.g. the same jeans become low-rise; full uniforms or costumes are made in the reference colours. With Guide Garments + Reference Style it restyles the guide's garments. Keep Guide is not changed. none: no style. Random: one is drawn each run. Your own words about clothes win."),
                 io.Combo.Input("wardrobe", display_name="Wardrobe",
-                    options=["Auto", "Keep Reference", "Keep Guide", "Create New", "Guide Garments + Reference Style"], default="Auto",
-                    tooltip="Auto lets the director choose freely. Keep Reference = the outfit of each character's reference picture. Guide Garments + Reference Style (Transfer) = the same garments as the guide performer (pieces, cut, layers, how they move and come off), restyled in the style of each character's reference (colours, fabrics, patterns, accessories); elsewhere it acts as Keep Reference. Keep Guide = exactly the clothes worn in the guide image/video. Create New = new clothing without changing identity or performance. Clothes, shoes and accessories only (hair and makeup have their own control). Written user instructions win."),
+                    options=["none", "Keep Reference", "Keep Guide", "Create New", "Guide Garments + Reference Style"], default="none",
+                    tooltip="none sends no instruction: the director decides. Keep Reference = the outfit of each character's reference picture. Guide Garments + Reference Style (Transfer) = the same garments as the guide performer (pieces, cut, layers, how they move and come off), restyled in the style of each character's reference (colours, fabrics, patterns, accessories); elsewhere it acts as Keep Reference. Keep Guide = exactly the clothes worn in the guide image/video. Create New = new clothing without changing identity or performance. Clothes, shoes and accessories only (hair and makeup have their own control). Written user instructions win."),
                 io.Combo.Input("hair_makeup", display_name="Hair & Makeup",
-                    options=["Auto", "Keep Reference", "Keep Guide", "Create New"], default="Auto",
-                    tooltip="Hairstyle (cut, length, shape, texture, colour), makeup, nails, facial hair and grooming. Auto lets the director choose (Era, Genre and other controls can restyle it). Keep Reference = as in each character's reference picture. Keep Guide = as on the person in the guide image/video. Create New = newly designed from the request, Era, Genre, NSFW and Visual look. Face, age, tattoos and marks always stay the reference's. Written user instructions win."),
+                    options=["none", "Keep Reference", "Keep Guide", "Create New"], default="none",
+                    tooltip="Hairstyle (cut, length, shape, texture, colour), makeup, nails, facial hair and grooming. none sends no instruction: the director chooses (Era, Genre and other controls can restyle it). Keep Reference = as in each character's reference picture. Keep Guide = as on the person in the guide image/video. Create New = newly designed from the request, Era, Genre, NSFW and Visual look. Face, age, tattoos and marks always stay the reference's. Written user instructions win."),
                 io.Combo.Input("environment", display_name="Environment",
-                    options=["Auto", "Keep Reference", "Keep Guide", "Create New"], default="Auto",
-                    tooltip="Auto lets the director choose freely. Keep Reference = the place in the reference picture. Keep Guide = exactly the place shown in the guide image/video. Create New = a new setting without changing cast or actions. Written user instructions win."),
+                    options=["none", "Keep Reference", "Keep Guide", "Create New"], default="none",
+                    tooltip="none sends no instruction: the director decides. Keep Reference = the place in the reference picture. Keep Guide = exactly the place shown in the guide image/video. Create New = a new setting without changing cast or actions. Written user instructions win."),
                 io.Combo.Input("body_proportions", display_name="Body Proportions",
-                    options=["Auto", "Keep Reference", "Keep Guide", "Creative Adaptation"], default="Auto",
-                    tooltip="Auto lets the director choose freely. Keep Reference = the body of each reference picture. Keep Guide = exactly the build and proportions of the person in the guide image/video (face stays the reference's). Creative Adaptation = coherent changes to build and proportions without changing facial identity, age, pose or choreography. Written user instructions win."),
+                    options=["none", "Keep Reference", "Keep Guide", "Creative Adaptation"], default="none",
+                    tooltip="none sends no instruction: the director decides. Keep Reference = the body of each reference picture. Keep Guide = exactly the build and proportions of the person in the guide image/video (face stays the reference's). Creative Adaptation = coherent changes to build and proportions without changing facial identity, age, pose or choreography. Written user instructions win."),
                 io.Combo.Input("era", display_name="Era",
                     options=["none", "Random", *[e for e in ERA_CHOICES if e != "Auto"]], default="none",
-                    tooltip="The period the story's world lives in (historic eras or decades): mainstream fashion of that time as people really wore it, sets, vehicles, technology and objects. No futurism or costume caricature. Auto adds no era rule: the period follows the request, the references and the genre. Independent from the Visual look (a 1990s camera look does not dress anyone in the 90s)."),
-                io.Combo.Input("shots", display_name="Shots", options=["Auto", "Continuous Take", "Cuts"], default="Auto",
-                    tooltip="Auto: the director decides. Continuous Take: the whole clip is one unbroken shot, no cuts. Cuts: the clip is edited into several shots, keeping continuity across every cut (same people, clothes, posture, positions and light)."),
+                    tooltip="The period the story's world lives in (historic eras or decades): mainstream fashion of that time as people really wore it, sets, vehicles, technology and objects. No futurism or costume caricature. none adds no era rule: the period follows the request, the references and the genre. Independent from the Visual look (a 1990s camera look does not dress anyone in the 90s)."),
+                io.Combo.Input("shots", display_name="Shots", options=["none", "Continuous Take", "Cuts"], default="none",
+                    tooltip="none: no instruction, the director decides. Continuous Take: the whole clip is one unbroken shot, no cuts. Cuts: the clip is edited into several shots, keeping continuity across every cut (same people, clothes, posture, positions and light)."),
             ],
             outputs=[io.String.Output("direction_context")],
         )
 
     @classmethod
-    def execute(cls, genre_1="none", situation="none", motion_style_1="none", look_1="none", dialogue="none", dialogue_density="Auto",
-                wardrobe="Auto", hair_makeup="Auto", environment="Auto", body_proportions="Auto", era="none",
-                video_task="Swap", outfit_1="none", shots="Auto"):  # video_task moved to H3 Transfer & Edit Director
+    def execute(cls, genre_1="none", situation="none", motion_style_1="none", look_1="none", dialogue="none", dialogue_density="none",
+                wardrobe="none", hair_makeup="none", environment="none", body_proportions="none", era="none",
+                video_task="Swap", outfit_1="none", shots="none"):  # video_task moved to H3 Transfer & Edit Director
         def active(values):
             return list(dict.fromkeys(
                 str(value).strip() for value in values
@@ -265,7 +265,7 @@ class H3CompactDirectionControlsFix(io.ComfyNode):
             lines.append("Situation: " + scenario)
         if not _inactive(era) and str(era).strip().lower() != "random":
             lines.append("Era: " + str(era).strip())
-        shots = str(shots or "Auto").strip()
+        shots = str(shots or "none").strip()
         if shots == "Continuous Take":  # the user's choice wins over what the look implies
             lines.append("Coverage: Single take (chosen in Shots)")
         elif shots == "Cuts":

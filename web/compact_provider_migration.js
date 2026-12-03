@@ -39,7 +39,11 @@ export function migratePromotedNode(node) {
             && node.widgets_values.length === 10) {
         const [genre, , motion, , look, , dialogue, wardrobe, environment, body] = node.widgets_values;
         node.widgets_values = [genre, "none", motion, look, dialogue, "Auto", "none",
-            wardrobe, "Auto", environment, body, "none", "Swap"];
+            wardrobe, "none", environment, body, "none", "none"];  // last: Shots (Video Task moved to the director)
+    }
+    if (node?.type === "H3CompactDirectionControls" && Array.isArray(node.widgets_values)) {
+        // Every control's off value is now "none" (the old "Auto" sent no instruction either).
+        node.widgets_values = node.widgets_values.map(value => value === "Auto" ? "none" : value);
     }
     if (node?.type === "H3CompactMultimodalEditDirector") {
         const modes = { Enhance: "Normal", Elaborate: "Normal", "Elaborate Plus": "Normal",
