@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- New H3 Prompt Chat (Simple): the stable version of the chat, with up to 9
+  reference pictures and one conversation (New chat erases it, asking once;
+  no previous chats are kept). H3 Prompt Chat stays the version in
+  development.
+- New H3 Prompt Chat: a chat with the LLM inside the node. The workflow
+  pauses at the node (the same way Easy-Use's PromptAwait waits); each message
+  is answered with the reference pictures in view, finished prompts appear as
+  editable cards, and Use sends that prompt, and only that one, down the
+  workflow. LLM input, up to 9 reference pictures, system prompt (edits apply
+  from the next message), and wait_for_chat to pass the chosen prompt on
+  without waiting. The conversation is saved in the workflow. Same outputs
+  as H3 Open Director, in the same order, so it takes its place.
+  New chat (the old chat is kept in Previous chats, up to 20), Seconds per
+  Scene input and a reasoning switch (both apply from the next message).
+  🗑 deletes all previous chats. The LLM is told exactly how many reference
+  pictures it sees (it no longer invents one the user mentions), and the chat
+  shows that count.
 - Direction Controls: every control's off value is now "none" (Dialogue
   Density, Wardrobe, Hair & Makeup, Environment, Body Proportions and Shots
   said "Auto"); "none" sends nothing for that control. Saved workflows turn

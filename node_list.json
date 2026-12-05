@@ -13,5 +13,7 @@
   "H3LLMFromCLIP": "H3 LLM from CLIP (Local)",
   "LLMVisionPromptAssistant": "Vision Prompt Assistant — LLM",
   "H3OpenDirector": "H3 Open Director",
-  "H3OpenDirectorSingle": "H3 Open Director (Single Scene)"
+  "H3OpenDirectorSingle": "H3 Open Director (Single Scene)",
+  "H3PromptChat": "H3 Prompt Chat",
+  "H3PromptChatSimple": "H3 Prompt Chat (Simple)"
 }

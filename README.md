@@ -17,6 +17,29 @@ Compact MiniMax H3 prompt directors with interchangeable LLM loaders.
 
 - `H3OpenDirector` (H3 Open Director): the creative director. Your system prompt
   and request decide everything; one or more continuous scenes.
+- `H3PromptChatSimple` (H3 Prompt Chat (Simple)): the stable chat. Same inputs
+  and outputs as H3 Prompt Chat below, one conversation only: New chat erases
+  it (asks once) and no previous chats are kept.
+- `H3PromptChat` (H3 Prompt Chat): a chat with the LLM inside the node. The
+  workflow pauses there; talk the idea through, ask for prompts, and press Use
+  on the card you want: only that prompt goes on and the workflow continues.
+  Inputs: an LLM, up to 9 reference pictures (a slot appears as you connect
+  one) and your system prompt. Send or Use while nothing runs queues the
+  workflow; Use on a card then passes that prompt without waiting. With
+  `wait_for_chat` off the last chosen prompt goes on without waiting (for
+  queuing several runs). Stop or ComfyUI's Cancel ends a waiting chat. The
+  conversation is saved with the workflow. New chat starts an empty chat and
+  keeps the current one under Previous chats (up to 20), where it can be opened
+  again; 🗑 deletes all previous chats. The LLM is told how many pictures it
+  sees and the chat shows that number: pictures connected while the chat waits
+  arrive after Stop and a new send. Seconds per Scene (as in H3 Open Director, 10 when unconnected) tells
+  the LLM the length of the scene; `reasoning` (off by default) lets it think
+  first, with at least 8000 tokens of room. No Direction Controls: the
+  conversation decides everything. With H3 LLM from CLIP the model
+  writes plain text and prompts are marked [PROMPT]…[/PROMPT]; API and Ollama
+  providers answer in JSON. Its outputs are the same as H3 Open Director's
+  (edit_prompt, validation, usage_stats, continuous_scene_count = 1,
+  debug_request, raw_response = the conversation), so it takes its place.
 - `H3CompactMultimodalEditDirector` (H3 Transfer & Edit Director): Transfer,
   Transfer Keep Audio, Transfer Keep Audio Basic and Edit only. Normal and Compact
   were removed (v149); a workflow saved in those modes stops with a message

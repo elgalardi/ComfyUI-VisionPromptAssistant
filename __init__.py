@@ -9,6 +9,7 @@ from .compact_prompt_select import H3CompactPromptSelect
 from .local_vision_prompt import LocalVisionPromptGenerator
 from .llm_vision_prompt import LLMVisionPromptAssistant
 from .open_director import H3OpenDirector, H3OpenDirectorSingle
+from .prompt_chat import H3PromptChat, H3PromptChatSimple
 from .visual_sheet_director import VisualSheetDirector
 from .optional_reference_resize import OptionalReferenceResize
 
@@ -43,6 +44,8 @@ class LocalVisionPromptExtension(ComfyExtension):
             H3CompactMultimodalEditDirector,
             H3OpenDirector,
             H3OpenDirectorSingle,
+            H3PromptChat,
+            H3PromptChatSimple,
             H3CompactDirectionControls,
             H3CompactPromptSelect,
             VisualSheetDirector,
